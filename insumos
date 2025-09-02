@@ -1,0 +1,37 @@
+
+class Insumos:
+    def __init__(self, sku: str, nombre: str, cantidad: int, min_stock: int):
+        self.__sku = sku
+        self.__nombre = nombre
+        self.__cantidad = cantidad
+        self.__min_stock = min_stock
+
+    @property
+    def sku(self):
+        return self.__sku
+
+    @property
+    def nombre(self):
+        return self.__nombre
+
+    @property
+    def cantidad(self):
+        return self.__cantidad
+
+    @cantidad.setter
+    def cantidad(self, nueva_cantidad: int):
+        if nueva_cantidad >= 0:
+            self.__cantidad = nueva_cantidad
+        else:
+            raise ValueError("La cantidad no puede ser negativa.")
+
+    @property
+    def min_stock(self):
+        return self.__min_stock
+
+    @min_stock.setter
+    def min_stock(self, nuevo_min_stock: int):
+        if nuevo_min_stock >= 0:
+            self.__min_stock = nuevo_min_stock
+        else:
+            raise ValueError("El stock mínimo no puede ser negativo.")
