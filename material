@@ -1,0 +1,17 @@
+from insumos import Insumos  
+
+class Material(Insumos):
+    def __init__(self, sku: str, nombre: str, cantidad: int, min_stock: int, categoria: str):
+        super().__init__(sku, nombre, cantidad, min_stock)
+        self.__categoria = categoria
+
+    @property
+    def categoria(self):
+        return self.__categoria
+
+    def mostrar_detalles(self):
+        return (f"SKU: {self.sku}\n"
+                f"Nombre: {self.nombre}\n"
+                f"Cantidad: {self.cantidad}\n"
+                f"Stock Mínimo: {self.min_stock}\n"
+                f"Categoría: {self.categoria}")
